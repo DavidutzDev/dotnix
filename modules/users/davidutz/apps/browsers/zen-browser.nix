@@ -119,7 +119,11 @@
       };
     in
     {
-      imports = [ inputs.zen-browser.homeModules.beta ];
+      imports = [
+        inputs.zen-browser.homeModules.beta
+        # Work settings for Zen, from a local checkout kept out of this repository.
+        "${inputs.unxwares}/home.nix"
+      ];
 
       davidutz.persist.directories = [ ".config/zen" ];
       home.packages = [ stylusCatppuccin ];

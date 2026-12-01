@@ -3,8 +3,8 @@
 # `davidutz.theme.colors` is the palette and `davidutz.theme.roles` says what each
 # colour is for (background, accent, ...), with the choices of Mochi's Catppuccin
 # preset: a crust background and a mauve accent. Mochi, Stylix's base16 scheme (GTK,
-# Qt, Zen, Discord, Spotify, bat, tmux, ...), Hyprland, Ghostty, T3 Code, Stylus and
-# the boot menu all read the roles, so changing one here changes it everywhere.
+# Qt, Zen, Discord, bat, tmux, ...), Hyprland, Ghostty, T3 Code, Spotifast,
+# Stylus and the boot menu all read the roles, so changing one here changes it everywhere.
 # The palette is in the base profile, so the terminal setup has it without a desktop.
 { inputs, ... }:
 {
@@ -211,7 +211,6 @@
           lazygit.enable = true;
           tmux.enable = true;
           nixcord.enable = true; # Equicord, apps/chat/discord.nix
-          spicetify.enable = true; # apps/media/spotify.nix
           # Its font only: apps/terminal/ghostty.nix has Catppuccin's own ANSI colours.
           ghostty = {
             enable = true;

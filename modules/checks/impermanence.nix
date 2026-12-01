@@ -29,7 +29,6 @@
           };
           extraSystemConfig = {
             imports = [ self.nixosModules.impermanence ];
-            boot.initrd.systemd.enable = true;
             services.openssh.enable = true; # its host keys are preserved as symlinks
 
             # The same shape as nixosModules.davidutz, without home-manager.

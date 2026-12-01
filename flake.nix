@@ -1,6 +1,11 @@
 {
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
+    # The kernel only, held at 7.2.15-zen1 (generation 135). zen 7.3.4 panics at boot
+    # on this board: a NULL dereference in process_one_work right after the B550
+    # chipset's xHCI controller (1022:43ee) registers. Drop this input, and take
+    # linuxPackages_zen from "nixpkgs" again, once a newer zen boots.
+    nixpkgs-kernel.url = "github:nixos/nixpkgs/1d060086d60cb76a40cf37109f979d88a5bd6396";
 
     home-manager = {
       url = "github:nix-community/home-manager";
@@ -29,7 +34,7 @@
 
     # The desktop shell: bar, launcher, notifications, OSD and power menu.
     mochi = {
-      url = "github:DavidutzDev/mochi";
+      url = "github:Davidutz19/mochi";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -51,11 +56,6 @@
       inputs.nix-darwin.follows = "";
       inputs.treefmt-nix.follows = "";
     };
-    # Spotify with Spicetify (themes, extensions).
-    spicetify-nix = {
-      url = "github:Gerg-L/spicetify-nix";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
 
     # Mochi plugin: the wallpaper picker (users/davidutz/desktop/wallpapers). A local
     # checkout while it is developed; `nix flake update mochi-wallpaper-selector`
@@ -65,18 +65,35 @@
       flake = false;
     };
 
+    # Work settings kept out of this public repository, such as a company's internal
+    # root certificate. A local checkout; `nix flake update unxwares` takes its latest
+    # commit.
+    unxwares = {
+      url = "git+file:///home/davidutz/work/unxwares/nix";
+      flake = false;
+    };
+
     # Declarative Flatpak apps and remotes (Sober).
     nix-flatpak.url = "github:gmodena/nix-flatpak/?ref=latest";
+
+    # OpenGHub, an open source Logitech G HUB. On the fork's nix-flake branch until
+    # Slyvan25/OpenGHub merges the flake; then "github:Slyvan25/OpenGHub".
+    openghub = {
+      url = "github:Davidutz19/OpenGHub/nix-flake";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
 
     # Agent skills and instructions, linked in by the agents profile. It is a flake, so
     # the Home Manager module that links them ships with the repo. It has no inputs of
     # its own, so there is nothing to follow.
-    dotagents.url = "github:DavidutzDev/dotagents";
+    dotagents.url = "github:Davidutz19/dotagents";
 
     # League of Legends through Darling. It pins its own nixpkgs on purpose: the
     # Darling build is tested against that toolchain.
     # Temporarily on the fd-limit fix until lucannez64/darling-lol#107 is merged.
-    darling-lol.url = "github:DavidutzDev/darling-lol/fix/darlingserver-fd-limit";
+    # From the local checkout: this commit isn't on the Davidutz19/darling-lol fork.
+    # Back to "github:Davidutz19/darling-lol/fix/darlingserver-fd-limit" once it is.
+    darling-lol.url = "git+file:///home/davidutz/personal/darling-lol?rev=cb1c9c2354b21c4861f03493360d1d2182ecc843";
   };
 
   outputs =

@@ -29,6 +29,16 @@
     networking.firewall = {
       enable = true;
       trustedInterfaces = [ "tailscale0" ];
+      # The open ports above (sshd, Sunshine, Steam, ...) apply to every interface.
+      # The UnxWares WireGuard tunnel (a NetworkManager profile, key kept out of this
+      # repo) puts the machine on their 10.0.0.0/8, so refuse new connections from it.
+      # Replies to connections made from here still pass.
+      extraCommands = ''
+        ip46tables -I nixos-fw -i unxwares-pri -m conntrack --ctstate NEW -j nixos-fw-refuse
+      '';
+      extraStopCommands = ''
+        ip46tables -D nixos-fw -i unxwares-pri -m conntrack --ctstate NEW -j nixos-fw-refuse 2>/dev/null || true
+      '';
     };
 
     environment.systemPackages = with pkgs; [ wireguard-tools ];

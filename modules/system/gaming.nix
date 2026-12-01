@@ -7,6 +7,7 @@
       enable = true;
       remotePlay.openFirewall = true;
       extraCompatPackages = [ pkgs.proton-ge-bin ]; # replaces protonup-qt
+      protontricks.enable = true; # runs the TruckersMP launcher in the ETS2 prefix (apps/games/truckersmp.nix)
     };
     programs.gamemode.enable = true;
     programs.gamescope.enable = true;
